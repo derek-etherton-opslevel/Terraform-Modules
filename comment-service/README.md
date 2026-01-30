@@ -5,7 +5,7 @@ Demonstrative Terraform for a fictional **comment-service**, using the [OpsLevel
 ## Contents
 
 - **Team** – `comment-service-team` with members and responsibilities
-- **Service** – OpsLevel service `comment-service` (tier, lifecycle, owner, tags)
+- **Component** – OpsLevel component `comment-service` (tier, lifecycle, owner, tags)
 - **Filter** – Filter used for checks (e.g. by tier)
 - **Check** – Example `opslevel_check_repository_integrated` for repo linkage
 
