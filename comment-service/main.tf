@@ -1,4 +1,4 @@
-# Comment Service - Demonstrative Terraform with OpsLevel
+# Comment Component - Demonstrative Terraform with OpsLevel
 # https://github.com/OpsLevel/terraform-provider-opslevel
 # Provider docs: https://registry.terraform.io/providers/OpsLevel/opslevel/latest/docs
 
@@ -38,10 +38,10 @@ resource "opslevel_team" "comment_service" {
 }
 
 # ------------------------------------------------------------------------------
-# Service definition in OpsLevel
+# Component definition in OpsLevel
 # ------------------------------------------------------------------------------
 
-resource "opslevel_service" "comment_service" {
+resource "opslevel_component" "comment_component" {
   name        = "comment-service"
   description = "Comment and reply API and storage for the platform."
   framework   = "custom"
@@ -76,7 +76,7 @@ data "opslevel_rubric_level" "silver" {
 }
 
 # ------------------------------------------------------------------------------
-# Filter for checks (e.g. target this service)
+# Filter for checks (e.g. target this component)
 # ------------------------------------------------------------------------------
 
 resource "opslevel_filter" "comment_service" {
@@ -101,5 +101,5 @@ resource "opslevel_check_repository_integrated" "comment_service" {
   level    = data.opslevel_rubric_level.silver.id
   owner    = opslevel_team.comment_service.id
   filter   = opslevel_filter.comment_service.id
-  notes    = "Comment service must have its repo linked in OpsLevel."
+  notes    = "Comment component must have its repo linked in OpsLevel."
 }
